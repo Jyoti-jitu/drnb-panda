@@ -12,6 +12,14 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   const galleryItems = [
     {
+      id: "gal-operatory-new",
+      title: "Dr. N. B. Panda in Clinical Operatory Suite",
+      category: "Doctor & Consultation",
+      description:
+        "Dr. Nagendra Behari Panda in his treatment suite beside the motorized dental chair, digital intraoral monitor, and comprehensive dental services wall.",
+      image: "/images/doctor/dr-n-b-panda-operatory.jpg",
+    },
+    {
       id: "gal-1",
       title: "Dr. Nagendra Behari Panda (Consultation Desk)",
       category: "Doctor & Consultation",

@@ -40,8 +40,8 @@ export const FacilitiesPreview: React.FC = () => {
           <div className="md:col-span-2 relative rounded-xl overflow-hidden bg-white border border-slate-200 shadow-premium group">
             <div className="relative aspect-[16/10] w-full">
               <Image
-                src="/images/treatment-room/dental-operatory.jpg"
-                alt="State of the art dental chair and operatory unit at Satyabhama Dental Clinic"
+                src="/images/doctor/dr-n-b-panda-operatory.jpg"
+                alt="Dr. N. B. Panda in advanced clinical operatory suite at Satyabhama Dental Clinic"
                 fill
                 sizes="(max-width: 768px) 100vw, 750px"
                 className="object-cover transition-transform duration-500 group-hover:scale-102"
@@ -49,13 +49,13 @@ export const FacilitiesPreview: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
                 <span className="text-[11px] font-semibold tracking-wider text-gold-light uppercase bg-navy/60 px-2.5 py-0.5 rounded border border-gold/30">
-                  Treatment Suite
+                  Operatory Suite &amp; Dental Services
                 </span>
                 <h3 className="text-xl sm:text-2xl font-serif font-bold">
-                  Advanced Dental Operatory
+                  Clinical Operatory &amp; Diagnostic Center
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-200 line-clamp-2 max-w-lg">
-                  Multi-position ergonomic dental chair, integrated shadowless LED surgical illumination, digital intraoral radiographic monitor, and ultrasonic instrumentation.
+                  Multi-position clinical dental chair, overhead surgical illuminator, digital radiographic display, and full spectrum of preventive &amp; surgical services.
                 </p>
               </div>
             </div>

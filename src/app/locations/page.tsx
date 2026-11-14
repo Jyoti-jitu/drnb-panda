@@ -134,24 +134,36 @@ export default function LocationsPage() {
                   </div>
                 </div>
 
-                {/* Map preview or visual */}
-                <div className="lg:col-span-5 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 aspect-[16/10] relative">
-                  {loc.isPrimary ? (
+                {/* Map View for this Clinic */}
+                <div className="lg:col-span-5 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 aspect-[16/11] min-h-[300px] relative shadow-inner">
+                  {loc.mapEmbedUrl ? (
                     <iframe
-                      title={`${loc.name} Map`}
-                      src="https://maps.google.com/maps?q=Plot+No.+B/6,+Saheed+Nagar,+Bhubaneswar,+Odisha+751007&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                      title={`${loc.name} Google Map View`}
+                      src={loc.mapEmbedUrl}
                       width="100%"
                       height="100%"
                       className="absolute inset-0 w-full h-full border-0"
                       loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-charcoal-muted space-y-2">
-                      <MapPin className="w-8 h-8 text-slate-400" />
+                      <MapPin className="w-8 h-8 text-royal" />
                       <p className="text-xs font-semibold text-navy">{loc.name}</p>
                       <p className="text-[11px] max-w-xs">{loc.addressLine1}, {loc.city}</p>
                     </div>
                   )}
+                  <div className="absolute bottom-2 right-2 z-10">
+                    <a
+                      href={loc.googleMapsLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white/95 hover:bg-white text-navy text-[10px] font-bold px-2.5 py-1 rounded shadow-md border border-slate-200 inline-flex items-center space-x-1 backdrop-blur-xs"
+                    >
+                      <span>Open in Google Maps</span>
+                      <ExternalLink className="w-2.5 h-2.5 text-royal" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

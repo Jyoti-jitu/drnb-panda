@@ -14,8 +14,16 @@ export const metadata: Metadata = {
 export default function FacilitiesPage() {
   const facilityItems = [
     {
+      id: "fac-new",
+      title: "Doctor Clinical Operatory & Diagnostic Center",
+      category: "Treatment Suites",
+      description:
+        "Operatory chamber featuring Dr. N. B. Panda, motorized clinical dental chair, dental X-ray monitor, and clinical instrumentation setup.",
+      image: "/images/doctor/dr-n-b-panda-operatory.jpg",
+    },
+    {
       id: "fac-1",
-      title: "Advanced Dental Operatory & Chair Unit",
+      title: "Advanced Dental Operatory & Motorized Chair",
       category: "Treatment Suites",
       description:
         "Modern motorized dental chair with integrated shadowless LED lighting, digital radiographic screen, ultrasonic scaler, and high-volume suction.",

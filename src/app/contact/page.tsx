@@ -1,27 +1,25 @@
-import React from "react";
-import { Metadata } from "next";
-import { clinicConfig } from "../../../clinic.config";
+"use client";
+
+import React, { useState } from "react";
+import { clinicConfig } from "../../clinic.config";
 import { AppointmentForm } from "@/components/AppointmentForm";
 import {
   MapPin,
   Phone,
   Clock,
   MessageCircle,
-  Mail,
   Navigation,
   ExternalLink,
   ShieldCheck,
-  AlertCircle,
+  CheckCircle2,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Contact & Appointments | Satyabhama Dental Clinic Bhubaneswar",
-  description:
-    "Contact Satyabhama Dental Clinic and Dr. N. B. Panda in Saheed Nagar, Bhubaneswar. Verified phone numbers, OPD consultation timings, WhatsApp link, and directions.",
-};
-
 export default function ContactPage() {
-  const primaryLoc = clinicConfig.locations[0];
+  const [activeLocId, setActiveLocId] = useState<string>("saheed-nagar");
+
+  const selectedLoc =
+    clinicConfig.locations.find((l) => l.id === activeLocId) ||
+    clinicConfig.locations[0];
 
   return (
     <div className="bg-white">
@@ -32,14 +30,14 @@ export default function ContactPage() {
           <div className="max-w-3xl space-y-3">
             <span className="text-xs font-semibold text-gold tracking-widest uppercase flex items-center space-x-2">
               <MapPin className="w-3.5 h-3.5" />
-              <span>Saheed Nagar, Bhubaneswar</span>
+              <span>Bhubaneswar &amp; Khordha, Odisha</span>
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-white tracking-tight">
               Contact &amp; Clinic Directions
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
               We welcome your dental inquiries, appointment requests, and consultation visits.
-              Connect directly with our clinic administration.
+              Find all verified clinic addresses, direct phone lines, and interactive Google Maps views.
             </p>
           </div>
         </div>
@@ -51,18 +49,45 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Column: Verified Contact Information & Timings */}
             <div className="lg:col-span-5 space-y-8">
-              {/* Primary Address Box */}
-              <div className="bg-ivory rounded-xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
-                <span className="text-[11px] font-semibold tracking-wider text-royal uppercase bg-royal/10 px-2.5 py-0.5 rounded">
-                  Primary Clinical Location
+              {/* 3 Location Selector Tabs */}
+              <div className="space-y-3">
+                <span className="text-xs font-bold text-navy uppercase tracking-wider block">
+                  Select Clinic Location:
                 </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {clinicConfig.locations.map((loc) => (
+                    <button
+                      key={loc.id}
+                      onClick={() => setActiveLocId(loc.id)}
+                      className={`p-2.5 rounded-lg text-xs font-bold text-center border transition-all ${
+                        activeLocId === loc.id
+                          ? "bg-navy text-gold border-navy shadow-sm"
+                          : "bg-ivory text-charcoal hover:bg-slate-100 border-slate-200"
+                      }`}
+                    >
+                      <span className="block leading-tight">{loc.name.split("(")[0].trim()}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Active Address Box */}
+              <div className="bg-ivory rounded-xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold tracking-wider text-royal uppercase bg-royal/10 px-2.5 py-0.5 rounded">
+                    {selectedLoc.statusBadge}
+                  </span>
+                  <span className="text-xs font-mono text-slate-500 font-semibold">
+                    {selectedLoc.city}
+                  </span>
+                </div>
+
                 <div>
                   <h2 className="text-xl font-serif font-bold text-navy">
-                    {clinicConfig.clinicName}
+                    {selectedLoc.name}
                   </h2>
-                  <p className="text-xs text-gold-dark font-medium">{clinicConfig.subName}</p>
-                  <p className="text-xs text-charcoal-muted mt-1">
-                    Led by {clinicConfig.doctor.name} ({clinicConfig.doctor.designation})
+                  <p className="text-xs text-charcoal-muted mt-0.5">
+                    Dr. N. B. Panda &amp; Satyabhama Dental Care Team
                   </p>
                 </div>
 
@@ -70,24 +95,29 @@ export default function ContactPage() {
                   <div className="flex items-start space-x-2.5">
                     <MapPin className="w-4 h-4 text-royal flex-shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-semibold text-navy">Plot No. B/6, 1st Floor (SATGATEWAY Building)</p>
-                      <p>Saheed Nagar, Bhubaneswar, Odisha – 751007</p>
-                      <p className="text-charcoal-muted text-[11px] mt-0.5">
-                        Landmark: Near Ganesh Mobile &amp; Commercial Corridor
+                      <p className="font-semibold text-navy">{selectedLoc.addressLine1}</p>
+                      {selectedLoc.addressLine2 && <p>{selectedLoc.addressLine2}</p>}
+                      <p>
+                        {selectedLoc.city}, {selectedLoc.state} – {selectedLoc.pincode}
                       </p>
+                      {selectedLoc.landmark && (
+                        <p className="text-gold-dark font-medium text-[11px] mt-0.5">
+                          Landmark: {selectedLoc.landmark}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
 
                 <div className="pt-2">
                   <a
-                    href={primaryLoc.googleMapsLink}
+                    href={selectedLoc.googleMapsLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center space-x-2 text-xs font-semibold text-royal hover:underline"
                   >
                     <Navigation className="w-3.5 h-3.5" />
-                    <span>Open in Google Maps</span>
+                    <span>Open in Google Maps App</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -100,13 +130,13 @@ export default function ContactPage() {
                   <span>Verified Appointment Numbers</span>
                 </h3>
                 <div className="space-y-2 text-sm">
-                  {clinicConfig.contact.phones.map((phone, idx) => (
+                  {selectedLoc.phone.map((phone, idx) => (
                     <a
                       key={idx}
                       href={`tel:${phone.replace(/\s+/g, "")}`}
                       className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-200/70"
                     >
-                      <span className="font-semibold text-navy">{phone}</span>
+                      <span className="font-semibold text-navy font-mono">{phone}</span>
                       <span className="text-xs text-royal font-medium">Call Reception</span>
                     </a>
                   ))}
@@ -115,7 +145,7 @@ export default function ContactPage() {
                 <div className="pt-2">
                   <a
                     href={`https://wa.me/${clinicConfig.contact.whatsapp}?text=${encodeURIComponent(
-                      "Hello Dr. N. B. Panda / Satyabhama Dental Clinic, I would like to inquire regarding appointment availability."
+                      `Hello Dr. N. B. Panda / Satyabhama Dental Clinic, I would like to inquire regarding appointments at ${selectedLoc.name}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -132,7 +162,7 @@ export default function ContactPage() {
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-navy uppercase tracking-wider flex items-center space-x-2">
                     <Clock className="w-4 h-4 text-royal" />
-                    <span>Weekly OPD Schedule</span>
+                    <span>OPD Consultation Schedule</span>
                   </h3>
                   <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
                     Closed Wed &amp; Sat
@@ -149,7 +179,7 @@ export default function ContactPage() {
                     >
                       <span className="font-medium text-navy">{slot.day}</span>
                       <span className="text-[11px] font-mono">
-                        {slot.isOpen ? `${slot.morning} | ${slot.evening}` : "Closed (Sanitization / Off)"}
+                        {slot.isOpen ? `${slot.morning} | ${slot.evening}` : "Closed"}
                       </span>
                     </div>
                   ))}
@@ -157,7 +187,6 @@ export default function ContactPage() {
 
                 <div className="pt-2 border-t border-slate-200/80 text-[11px] text-charcoal-muted space-y-0.5">
                   <p><strong>Dr. N. B. Panda Consultations:</strong> 9:30 AM–10:30 AM | 6:00 PM–8:00 PM</p>
-                  <p>Please arrive 10 minutes prior to your designated consultation slot.</p>
                 </div>
               </div>
             </div>
@@ -176,23 +205,41 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <AppointmentForm />
+              <AppointmentForm preselectedLocation={selectedLoc.name} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Embedded Google Map */}
-      <section className="h-[400px] w-full bg-slate-100 relative border-b border-slate-200">
-        <iframe
-          title="Satyabhama Dental Clinic Location Google Map"
-          src="https://maps.google.com/maps?q=Plot+No.+B/6,+Saheed+Nagar,+Bhubaneswar,+Odisha+751007&t=&z=16&ie=UTF8&iwloc=&output=embed"
-          width="100%"
-          height="100%"
-          className="w-full h-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+      {/* Embedded Interactive Google Map for Selected Location */}
+      <section className="h-[450px] w-full bg-slate-100 relative border-b border-slate-200">
+        {selectedLoc.mapEmbedUrl && (
+          <iframe
+            title={`${selectedLoc.name} Google Map`}
+            src={selectedLoc.mapEmbedUrl}
+            width="100%"
+            height="100%"
+            className="w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        )}
+        <div className="absolute top-4 left-4 sm:left-8 bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl border border-slate-200 text-xs shadow-lg z-10 flex items-center space-x-2.5">
+          <MapPin className="w-4 h-4 text-royal flex-shrink-0" />
+          <div>
+            <span className="font-bold text-navy block text-xs sm:text-sm">{selectedLoc.name}</span>
+            <span className="text-slate-500 text-[11px]">{selectedLoc.addressLine1}, {selectedLoc.city}</span>
+          </div>
+          <a
+            href={selectedLoc.googleMapsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-2 bg-royal text-white p-1.5 rounded-md hover:bg-royal-600 transition-colors"
+            title="Open in Google Maps"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </section>
     </div>
   );
