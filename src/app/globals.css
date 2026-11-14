@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #10243A;
+  --color-royal: #174A78;
+  --color-gold: #C7A66A;
+  --color-ivory: #F8F7F3;
+  --color-white: #FFFFFF;
+  --color-teal: #DCEFEB;
+  --color-charcoal: #293442;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--color-charcoal);
+    background-color: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #C7A66A;
+    color: #10243A;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle luxury gold border styling */
+.gold-border-gradient {
+  border-image: linear-gradient(to right, #C7A66A, #E3CFA8, #C7A66A) 1;
+}
+
+.gold-accent-line {
+  height: 2px;
+  background: linear-gradient(90deg, #C7A66A 0%, rgba(199, 166, 106, 0.2) 100%);
+}
+
+.gold-accent-line-center {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(199, 166, 106, 0.1) 0%, #C7A66A 50%, rgba(199, 166, 106, 0.1) 100%);
+}
+
+/* Custom card shadow with subtle navy depth */
+.clinic-card-shadow {
+  box-shadow: 0 10px 30px -5px rgba(16, 36, 58, 0.06), 0 4px 6px -2px rgba(16, 36, 58, 0.02);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clinic-card-shadow:hover {
+  box-shadow: 0 20px 40px -10px rgba(16, 36, 58, 0.12), 0 8px 12px -3px rgba(16, 36, 58, 0.04);
+  transform: translateY(-3px);
+}
