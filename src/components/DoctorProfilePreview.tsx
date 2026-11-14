@@ -36,44 +36,59 @@ export const DoctorProfilePreview: React.FC<DoctorProfilePreviewProps> = ({ onOp
             </div>
 
             {/* Authentic Certifications Row */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white group cursor-pointer">
-                <Image
-                  src="/images/certificates/scb-medical-college.jpg"
-                  alt="SCB Medical College Dental Wing citation"
-                  fill
-                  sizes="150px"
-                  className="object-cover transition-transform group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center">
-                  <span className="text-[10px] text-white font-semibold">SCB Dental Wing</span>
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="space-y-1">
+                <div className="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white group cursor-pointer shadow-2xs">
+                  <Image
+                    src="/images/certificates/scb-medical-college.jpg"
+                    alt="SCB Medical College Dental Wing citation"
+                    fill
+                    sizes="(max-width: 640px) 30vw, 150px"
+                    className="object-cover transition-transform group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1.5 text-center">
+                    <span className="text-[10px] text-white font-semibold">SCB Dental Wing</span>
+                  </div>
                 </div>
+                <p className="text-[10px] sm:text-xs text-center font-medium text-charcoal truncate">
+                  SCB Dental Wing
+                </p>
               </div>
 
-              <div className="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white group cursor-pointer">
-                <Image
-                  src="/images/certificates/idea-2022-award.jpg"
-                  alt="IDEA 2022 Moderator Award Plaque"
-                  fill
-                  sizes="150px"
-                  className="object-cover transition-transform group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center">
-                  <span className="text-[10px] text-white font-semibold">IDEA 2022 Award</span>
+              <div className="space-y-1">
+                <div className="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white group cursor-pointer shadow-2xs">
+                  <Image
+                    src="/images/certificates/idea-2022-award.jpg"
+                    alt="IDEA 2022 Moderator Award Plaque"
+                    fill
+                    sizes="(max-width: 640px) 30vw, 150px"
+                    className="object-cover transition-transform group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1.5 text-center">
+                    <span className="text-[10px] text-white font-semibold">IDEA 2022</span>
+                  </div>
                 </div>
+                <p className="text-[10px] sm:text-xs text-center font-medium text-charcoal truncate">
+                  IDEA 2022 Award
+                </p>
               </div>
 
-              <div className="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white group cursor-pointer">
-                <Image
-                  src="/images/certificates/dr-reddys-mission-smiles.jpg"
-                  alt="Dr. Reddy's Mission Smiles Citation"
-                  fill
-                  sizes="150px"
-                  className="object-cover transition-transform group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center">
-                  <span className="text-[10px] text-white font-semibold">Spread Smiles</span>
+              <div className="space-y-1">
+                <div className="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-white group cursor-pointer shadow-2xs">
+                  <Image
+                    src="/images/certificates/dr-reddys-mission-smiles.jpg"
+                    alt="Dr. Reddy's Mission Smiles Citation"
+                    fill
+                    sizes="(max-width: 640px) 30vw, 150px"
+                    className="object-cover transition-transform group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1.5 text-center">
+                    <span className="text-[10px] text-white font-semibold">Spread Smiles</span>
+                  </div>
                 </div>
+                <p className="text-[10px] sm:text-xs text-center font-medium text-charcoal truncate">
+                  Spread Smiles
+                </p>
               </div>
             </div>
           </div>

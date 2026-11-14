@@ -39,7 +39,9 @@ export const TrustBar: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="flex items-center space-x-3 border-l-2 border-gold/40 pl-3 py-1"
+                className={`flex items-center space-x-3 border-l-2 border-gold/40 pl-3 py-1 ${
+                  idx === 4 ? "col-span-2 md:col-span-1" : ""
+                }`}
               >
                 <div className="p-2 rounded bg-white/5 text-gold flex-shrink-0">
                   <Icon className="w-5 h-5" />

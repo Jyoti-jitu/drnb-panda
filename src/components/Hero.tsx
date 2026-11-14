@@ -137,11 +137,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px]">
               {/* Subtle Champagne Gold Frame and Backdrop Accent */}
-              <div className="absolute -inset-3 rounded-2xl bg-gradient-to-tr from-gold/30 via-slate-100 to-royal/20 -z-10 blur-xs" />
-              <div className="absolute inset-0 rounded-xl border-2 border-gold/60 pointer-events-none transform translate-x-2 translate-y-2 -z-10" />
+              <div className="absolute -inset-1.5 sm:-inset-3 rounded-2xl bg-gradient-to-tr from-gold/30 via-slate-100 to-royal/20 -z-10 blur-xs" />
+              <div className="absolute inset-0 rounded-xl border-2 border-gold/60 pointer-events-none transform translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2 -z-10" />
 
               {/* Main Portrait Card */}
-              <div className="relative bg-white p-3 rounded-xl shadow-premium border border-slate-200 overflow-hidden group">
+              <div className="relative bg-white p-2.5 sm:p-3 rounded-xl shadow-premium border border-slate-200 overflow-hidden group">
                 <div className="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-slate-100">
                   <Image
                     src={clinicConfig.doctor.primaryPhoto}
@@ -154,23 +154,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" />
 
                   {/* Elegant Typography Badge Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4 bg-navy/90 backdrop-blur-md p-4 rounded-lg border border-gold/40 text-white shadow-lg">
-                    <div className="flex items-center justify-between text-xs text-gold-light pb-1 border-b border-navy-700">
-                      <span className="font-semibold tracking-wider uppercase">
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 bg-navy/90 backdrop-blur-md p-3 sm:p-4 rounded-lg border border-gold/40 text-white shadow-lg">
+                    <div className="flex items-center justify-between text-[11px] sm:text-xs text-gold-light pb-1 border-b border-navy-700">
+                      <span className="font-semibold tracking-wider uppercase truncate">
                         Satyabhama Dental Clinic
                       </span>
-                      <span className="text-[11px] text-slate-300 font-mono">Bhubaneswar</span>
+                      <span className="text-[10px] sm:text-[11px] text-slate-300 font-mono flex-shrink-0 ml-2">Bhubaneswar</span>
                     </div>
-                    <div className="pt-2 flex items-center justify-between">
-                      <div>
-                        <p className="font-serif font-bold text-lg text-white">
+                    <div className="pt-2 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-serif font-bold text-base sm:text-lg text-white truncate">
                           Dr. Nagendra Behari Panda
                         </p>
-                        <p className="text-xs text-slate-300">
+                        <p className="text-[11px] sm:text-xs text-slate-300 truncate">
                           BDS, MIDA • Dental Surgeon &amp; Cosmetic Specialist
                         </p>
                       </div>
-                      <div className="hidden sm:block text-right">
+                      <div className="hidden sm:block text-right flex-shrink-0">
                         <span className="inline-block px-2.5 py-1 bg-gold/20 text-gold-light text-[11px] font-semibold rounded border border-gold/40">
                           Est. 1989
                         </span>
@@ -181,13 +181,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               </div>
 
               {/* Verified Clinical Excellence Floating Pill */}
-              <div className="absolute -bottom-5 -left-4 sm:-left-6 bg-white py-2.5 px-4 rounded-lg shadow-float border border-slate-200 flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-full bg-royal text-gold flex items-center justify-center font-bold text-sm">
+              <div className="absolute -bottom-4 left-3 sm:-left-6 sm:-bottom-5 bg-white py-2 px-3 sm:py-2.5 sm:px-4 rounded-lg shadow-float border border-slate-200 flex items-center space-x-2.5 sm:space-x-3">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-royal text-gold flex items-center justify-center font-bold text-xs sm:text-sm flex-shrink-0">
                   35+
                 </div>
                 <div className="text-left">
                   <p className="text-xs font-bold text-navy leading-tight">Years Clinical Practice</p>
-                  <p className="text-[11px] text-charcoal-muted">Serving Bhubaneswar Since 1989</p>
+                  <p className="text-[10px] sm:text-[11px] text-charcoal-muted">Serving Bhubaneswar Since 1989</p>
                 </div>
               </div>
             </div>
