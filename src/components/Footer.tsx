@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { ToothLogo } from "./ToothLogo";
-import { clinicConfig } from "../../clinic.config";
+import Image from "next/image";
+import { clinicConfig } from "../clinic.config";
 import { MapPin, Phone, MessageCircle, Clock, Shield, Award, CheckCircle2 } from "lucide-react";
 
 export const Footer: React.FC = () => {
@@ -12,8 +12,16 @@ export const Footer: React.FC = () => {
           {/* Column 1: Clinic & Doctor Identity */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="p-2 rounded-lg bg-white/10 border border-gold/40">
-                <ToothLogo size={36} variant="white" />
+              <div className="w-12 h-12 rounded-xl bg-white p-1 border border-gold/40 shadow-sm flex items-center justify-center overflow-hidden flex-shrink-0">
+                <div className="relative w-full h-full rounded-lg overflow-hidden">
+                  <Image
+                    src="/images/branding/satyabhama-dental-clinic-logo.png"
+                    alt="Satyabhama Dental Clinic Logo"
+                    fill
+                    sizes="48px"
+                    className="object-contain"
+                  />
+                </div>
               </div>
               <div>
                 <h3 className="font-serif font-bold text-lg text-white tracking-wide">
