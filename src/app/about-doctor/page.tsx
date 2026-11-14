@@ -53,14 +53,14 @@ export default function AboutDoctorPage() {
             {/* Left Column: Authentic Portrait Card */}
             <div className="lg:col-span-5 space-y-6">
               <div className="relative bg-white p-3 rounded-xl border border-slate-200 shadow-premium">
-                <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-slate-100">
+                <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-slate-100">
                   <Image
                     src={clinicConfig.doctor.primaryPhoto}
                     alt="Dr. Nagendra Behari Panda - Lead Dental Surgeon at Satyabhama Dental Clinic"
                     fill
                     priority
                     sizes="(max-width: 768px) 100vw, 450px"
-                    className="object-cover object-top"
+                    className="object-cover object-center"
                   />
                 </div>
                 <div className="p-4 text-center space-y-1">

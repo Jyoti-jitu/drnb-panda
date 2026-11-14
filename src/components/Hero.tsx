@@ -135,59 +135,68 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
 
           {/* RIGHT SIDE: Large Authentic Portrait of Dr. N. B. Panda */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[500px]">
+            <div className="relative w-full max-w-[560px]">
               {/* Subtle Champagne Gold Frame and Backdrop Accent */}
-              <div className="absolute -inset-1.5 sm:-inset-3 rounded-2xl bg-gradient-to-tr from-gold/30 via-slate-100 to-royal/20 -z-10 blur-xs" />
-              <div className="absolute inset-0 rounded-xl border-2 border-gold/60 pointer-events-none transform translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2 -z-10" />
+              <div className="absolute -inset-2 sm:-inset-3 rounded-2xl bg-gradient-to-tr from-gold/30 via-slate-100 to-royal/20 -z-10 blur-xs" />
+              <div className="absolute inset-0 rounded-2xl border-2 border-gold/50 pointer-events-none transform translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2 -z-10" />
 
               {/* Main Portrait Card */}
-              <div className="relative bg-white p-2.5 sm:p-3 rounded-xl shadow-premium border border-slate-200 overflow-hidden group">
-                <div className="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-slate-100">
+              <div className="relative bg-white p-2.5 sm:p-3.5 rounded-2xl shadow-premium border border-slate-200 overflow-hidden">
+                {/* 1. Image Container with True 4:3 Natural Aspect Ratio (Matches 1024x769 original photo) */}
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 shadow-inner group">
                   <Image
                     src={clinicConfig.doctor.primaryPhoto}
                     alt="Dr. N. B. Panda - Dental Surgeon and Smile Specialist at Satyabhama Dental Clinic"
                     fill
                     priority
-                    sizes="(max-width: 768px) 100vw, 500px"
-                    className="object-cover object-top filter contrast-[1.02] brightness-[1.01] transition-transform duration-700 group-hover:scale-102"
+                    sizes="(max-width: 768px) 100vw, 560px"
+                    className="object-cover object-center filter contrast-[1.02] brightness-[1.01] transition-transform duration-700 group-hover:scale-102"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" />
 
-                  {/* Elegant Typography Badge Overlay */}
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 bg-navy/90 backdrop-blur-md p-3 sm:p-4 rounded-lg border border-gold/40 text-white shadow-lg">
-                    <div className="flex items-center justify-between text-[11px] sm:text-xs text-gold-light pb-1 border-b border-navy-700">
-                      <span className="font-semibold tracking-wider uppercase truncate">
-                        Satyabhama Dental Clinic
-                      </span>
-                      <span className="text-[10px] sm:text-[11px] text-slate-300 font-mono flex-shrink-0 ml-2">Bhubaneswar</span>
+                  {/* Subtle Top-Right Verified Clinical Lead Pill */}
+                  <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 bg-navy/90 backdrop-blur-md text-white px-2.5 py-1 sm:px-3 sm:py-1 rounded-full border border-gold/40 shadow-sm flex items-center space-x-1.5 text-[10px] sm:text-[11px] font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>Senior Dental Surgeon</span>
+                  </div>
+
+                  {/* 35+ Years Experience Prestige Seal (Perfect placement inside photo, no clipping, luxury gold & navy) */}
+                  <div className="absolute bottom-2.5 left-2.5 sm:bottom-3.5 sm:left-3.5 bg-navy/95 backdrop-blur-md text-white py-2 px-3 sm:py-2.5 sm:px-4 rounded-xl border border-gold/60 shadow-xl flex items-center space-x-3 transition-transform hover:scale-102">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-gradient-to-br from-gold to-gold-dark text-navy flex flex-col items-center justify-center font-bold shadow-sm flex-shrink-0">
+                      <span className="text-sm sm:text-base font-serif font-black leading-none">35+</span>
+                      <span className="text-[7.5px] uppercase tracking-wider font-bold leading-none mt-0.5">Years</span>
                     </div>
-                    <div className="pt-2 flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="font-serif font-bold text-base sm:text-lg text-white truncate">
-                          Dr. Nagendra Behari Panda
-                        </p>
-                        <p className="text-[11px] sm:text-xs text-slate-300 truncate">
-                          BDS, MIDA • Dental Surgeon &amp; Cosmetic Specialist
-                        </p>
-                      </div>
-                      <div className="hidden sm:block text-right flex-shrink-0">
-                        <span className="inline-block px-2.5 py-1 bg-gold/20 text-gold-light text-[11px] font-semibold rounded border border-gold/40">
-                          Est. 1989
-                        </span>
-                      </div>
+                    <div className="text-left leading-tight">
+                      <p className="text-xs sm:text-sm font-bold text-white tracking-wide">
+                        Clinical Experience
+                      </p>
+                      <p className="text-[10px] sm:text-[11px] text-gold-light font-medium mt-0.5">
+                        Serving Patients Since 1989
+                      </p>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Verified Clinical Excellence Floating Pill */}
-              <div className="absolute -bottom-4 left-3 sm:-left-6 sm:-bottom-5 bg-white py-2 px-3 sm:py-2.5 sm:px-4 rounded-lg shadow-float border border-slate-200 flex items-center space-x-2.5 sm:space-x-3">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-royal text-gold flex items-center justify-center font-bold text-xs sm:text-sm flex-shrink-0">
-                  35+
-                </div>
-                <div className="text-left">
-                  <p className="text-xs font-bold text-navy leading-tight">Years Clinical Practice</p>
-                  <p className="text-[10px] sm:text-[11px] text-charcoal-muted">Serving Bhubaneswar Since 1989</p>
+                {/* 2. Elegant Doctor Identity Caption Below Photo (Does NOT cover the image) */}
+                <div className="pt-3 pb-0.5 px-1 sm:px-2 flex items-center justify-between gap-2 border-t border-slate-100 mt-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center space-x-2">
+                      <p className="font-serif font-bold text-sm sm:text-base text-navy truncate">
+                        Dr. Nagendra Behari Panda
+                      </p>
+                      <span className="hidden sm:inline-block text-[10px] font-mono text-royal bg-royal/10 px-1.5 py-0.5 rounded font-semibold flex-shrink-0">
+                        Regd. 69(A) UU
+                      </span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-royal font-medium truncate">
+                      Dental Surgeon &amp; Smile Specialist • Satyabhama Dental Clinic
+                    </p>
+                  </div>
+
+                  <div className="text-right flex-shrink-0">
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-1 bg-gold/15 text-gold-dark text-[10px] sm:text-[11px] font-bold rounded-full border border-gold/40">
+                      <span>Since 1989</span>
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
