@@ -114,19 +114,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
           {/* ================= RIGHT: PHONE PILL & BOOK APPOINTMENT CTA ================= */}
           <div className="hidden sm:flex items-center space-x-3.5 flex-shrink-0">
-            {/* Phone Pill Button */}
+            {/* Phone Pill Button (+91-7008896823) */}
             <a
-              href={`tel:${clinicConfig.contact.appointmentPhone.replace(/\s+/g, "")}`}
+              href="tel:+917008896823"
               className="border border-slate-200 hover:border-slate-300 rounded-xl px-3.5 py-2 bg-white flex items-center space-x-2.5 shadow-2xs hover:shadow-xs transition-all group"
-              title="Call Satyabhama Dental Clinic"
+              title="Direct Call & Appoint: +91-7008896823"
             >
-              <div className="w-7 h-7 rounded-full bg-royal/10 text-royal flex items-center justify-center group-hover:bg-royal group-hover:text-white transition-colors flex-shrink-0">
-                <Phone className="w-3.5 h-3.5 transform -rotate-12" />
+              <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors flex-shrink-0">
+                <Phone className="w-3.5 h-3.5 transform -rotate-12 fill-current" />
               </div>
               <div className="flex flex-col text-left leading-tight font-mono">
                 <span className="text-[10px] text-slate-500 font-bold leading-none">+91</span>
                 <span className="text-xs sm:text-[13px] font-bold text-navy tracking-tight leading-tight mt-0.5">
-                  7978701436
+                  7008896823
                 </span>
               </div>
             </a>
@@ -239,10 +239,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             <div className="flex items-center justify-between text-charcoal-muted">
               <span>Direct Appointments:</span>
               <a
-                href={`tel:${clinicConfig.contact.appointmentPhone.replace(/\s+/g, "")}`}
+                href="tel:+917008896823"
                 className="font-semibold text-royal font-mono"
               >
-                +91 7978701436
+                +91-7008896823
               </a>
             </div>
             <div className="flex items-center justify-between text-charcoal-muted">

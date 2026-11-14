@@ -5,6 +5,7 @@ import { clinicConfig } from "../../clinic.config";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { MobileBottomBar } from "@/components/MobileBottomBar";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -175,11 +176,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans text-charcoal bg-white antialiased min-h-screen flex flex-col selection:bg-gold selection:text-navy">
+      <body className="font-sans text-charcoal bg-white antialiased min-h-screen flex flex-col selection:bg-gold selection:text-navy pb-20 lg:pb-0">
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <MobileBottomBar />
       </body>
     </html>
   );

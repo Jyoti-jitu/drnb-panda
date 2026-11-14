@@ -170,20 +170,22 @@ export const Footer: React.FC = () => {
               </div>
 
               <div className="flex items-center space-x-2.5 pt-1">
-                <Phone className="w-4 h-4 text-gold flex-shrink-0" />
+                <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                  <Phone className="w-4 h-4 fill-emerald-400 transform -rotate-12" />
+                </div>
                 <div className="flex flex-col">
+                  <span className="text-[10px] text-gold-light uppercase font-bold tracking-wider">
+                    Direct Call &amp; Appoint
+                  </span>
                   <a
-                    href={`tel:${clinicConfig.contact.primaryPhone.replace(/\s+/g, "")}`}
-                    className="text-white hover:text-gold font-semibold"
+                    href="tel:+917008896823"
+                    className="text-white hover:text-gold font-bold font-mono text-sm"
                   >
-                    {clinicConfig.contact.primaryPhone}
+                    +91-7008896823
                   </a>
-                  <a
-                    href={`tel:${clinicConfig.contact.appointmentPhone.replace(/\s+/g, "")}`}
-                    className="text-slate-300 hover:text-gold text-[11px]"
-                  >
-                    Alt: {clinicConfig.contact.appointmentPhone}
-                  </a>
+                  <span className="text-slate-400 text-[10px] mt-0.5">
+                    Other lines: +91 9437014136 | +91 7978701436
+                  </span>
                 </div>
               </div>
 

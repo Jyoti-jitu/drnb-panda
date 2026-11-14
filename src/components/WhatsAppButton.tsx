@@ -10,7 +10,7 @@ export const WhatsAppButton: React.FC = () => {
   );
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex items-center group">
+    <div className="fixed bottom-6 right-6 z-40 hidden lg:flex items-center group">
       <a
         href={`https://wa.me/${clinicConfig.contact.whatsapp}?text=${message}`}
         target="_blank"

@@ -120,11 +120,12 @@ export const clinicConfig = {
   ],
 
   contact: {
-    phones: ["+91 9437014136", "+91 7608896823", "+91 7978701436"],
-    primaryPhone: "+91 9437014136",
-    appointmentPhone: "+91 7978701436",
-    whatsapp: "+919437014136",
-    whatsappDisplay: "+91 94370 14136",
+    phones: ["+91 7008896823", "+91 9437014136", "+91 7978701436"],
+    primaryPhone: "+91 7008896823",
+    directCallNumber: "+91-7008896823",
+    appointmentPhone: "+91-7008896823",
+    whatsapp: "+917008896823",
+    whatsappDisplay: "+91 70088 96823",
     email: "contact@satyabhamadentalclinic.co.in",
     displayAddress: "Plot No. B/6, 1st Floor (SATGATEWAY), Saheed Nagar, Bhubaneswar, Odisha – 751007",
   },
