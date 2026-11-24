@@ -1,15 +1,11 @@
 import React from "react";
-import { Metadata } from "next";
+import { createMetadata, pageSEO } from "@/lib/seo";
 import { clinicConfig } from "../../../clinic.config";
 import { InteractiveGallery } from "@/components/InteractiveGallery";
 import Link from "next/link";
 import { Calendar, ShieldCheck, Sparkles, Clock, CheckCircle2 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Clinic Facilities & Operatory Suite | Satyabhama Dental Clinic Bhubaneswar",
-  description:
-    "Tour the clinical facilities at Satyabhama Dental Clinic in Saheed Nagar, Bhubaneswar. Advanced dental chair units, private consultation suites, reception lounge, and hospital-grade sterilization.",
-};
+export const metadata = createMetadata("/facilities", pageSEO["/facilities"]);
 
 export default function FacilitiesPage() {
   const facilityItems = [

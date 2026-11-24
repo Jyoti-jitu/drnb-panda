@@ -102,6 +102,12 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/locations" className="hover:text-gold transition-colors flex items-center space-x-1.5">
+                  <span className="text-gold/60">›</span>
+                  <span>All Clinic Locations</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/admin" className="text-slate-400 hover:text-white transition-colors flex items-center space-x-1.5 text-xs pt-1">
                   <Shield className="w-3.5 h-3.5 text-slate-400" />
                   <span>Clinical Staff Portal</span>

@@ -58,8 +58,8 @@ export const clinicConfig = {
   tagline: "Providing Dental Care Since 1989",
   estYear: 1989,
   yearsOfExcellence: "35+",
-  domain: "www.satyabhamadentalclinic.co.in",
-  canonicalUrl: "https://www.satyabhamadentalclinic.co.in",
+  domain: "www.drnbpanda.in",
+  canonicalUrl: "https://www.drnbpanda.in",
 
   doctor: {
     name: "Dr. N. B. Panda",
@@ -623,16 +623,17 @@ export const clinicConfig = {
     {
       id: "oral-cancer-screening",
       slug: "oral-cancer-awareness-and-self-examination",
-      title: "Oral Cancer Awareness, Warning Signs & Self-Diagnosis Guide",
+      title: "Oral Cancer Awareness, Warning Signs & Self-Examination Guide",
       category: "Preventive Health",
       readTime: "5 min read",
       author: "Dr. N. B. Panda",
       summary: "Understand the early clinical signs of oral cancer including persistent non-healing mouth ulcers, red or white patches, and a step-by-step monthly self-examination guide.",
+      sources: [{ label: "NHS: Symptoms of mouth cancer", url: "https://www.nhs.uk/conditions/mouth-cancer/symptoms/" }],
       image: "/images/education/oral-cancer-guide.jpg",
       content: [
         "Oral cancer is among the most treatable malignancies when identified in its early stages. At Satyabhama Dental Clinic, routine soft-tissue screenings are an integral component of every dental examination.",
         "Warning Signs to Watch For: Persistent pain or numbness in the mouth; mouth ulcers that do not heal within 10 to 14 days; eroded areas of lips or oral mucosa; velvety white (leukoplakia) or red (erythroplakia) patches; spontaneous bleeding sores; and hard, raised crusts or lumps in the neck or cheeks.",
-        "Monthly Self-Diagnosis Protocol: Stand before a mirror under good lighting. 1) Examine upper gums and palate for color anomalies. 2) Check inner lips. 3) Inspect buccal mucosa (inner cheeks). 4) Check lower gums. 5) Tilt head back to inspect the hard and soft palate. 6) Say 'Ah' to examine the uvula and tonsillar pillars. 7) Gently hold your tongue with clean gauze to examine both the top surface and the lateral borders. 8) Lift the tongue to inspect the floor of the mouth.",
+        "Monthly Self-Examination: Stand before a mirror under good lighting. 1) Examine upper gums and palate for color anomalies. 2) Check inner lips. 3) Inspect buccal mucosa (inner cheeks). 4) Check lower gums. 5) Tilt head back to inspect the hard and soft palate. 6) Say 'Ah' to examine the uvula and tonsillar pillars. 7) Gently hold your tongue with clean gauze to examine both the top surface and the lateral borders. 8) Lift the tongue to inspect the floor of the mouth.",
         "Important Clinical Advice: If you observe any lesion persisting beyond two weeks, schedule an immediate professional clinical examination with Dr. N. B. Panda.",
       ],
     },
@@ -644,12 +645,13 @@ export const clinicConfig = {
       readTime: "4 min read",
       author: "Dr. N. B. Panda",
       summary: "Master the modified Bass brushing method, proper bristle angle, and daily flossing technique to eliminate plaque while protecting delicate gums from recession.",
+      sources: [{ label: "American Dental Association: Brushing your teeth", url: "https://www.mouthhealthy.org/all-topics-a-z/brushing-your-teeth/" }],
       image: "/images/education/dental-care-tips-frames.jpg",
       content: [
-        "Brushing your teeth is the foundation of preventive dental care, yet over 70% of individuals brush improperly—either applying excessive horizontal scrubbing pressure or neglecting critical areas.",
+        "Brushing is part of daily preventive dental care. Use a soft-bristled toothbrush and fluoride toothpaste, taking care to reach the inside, outside and chewing surfaces of your teeth.",
         "The Modified Bass Technique: Place a soft-bristled toothbrush at a 45-degree angle toward the gumline where the tooth meets the gum tissue. Use gentle, vibratory circular motions for several seconds per group of two teeth, followed by a gentle sweep away from the gums.",
         "Timing and Frequency: Brush twice daily—once after breakfast and once before retiring to bed at night—spending a full two minutes each time. Avoid aggressive back-and-forth sawing motions, which erode enamel and cause gum recession.",
-        "Don't Skip Flossing: Brushing cleans only 60% of tooth surfaces. Daily dental flossing or interdental brushing is necessary to remove trapped food debris and volatile sulfur compounds between teeth.",
+        "Don't Skip Flossing: A toothbrush cannot reach every space between teeth. Clean between your teeth daily and ask your dentist to demonstrate a suitable flossing or interdental cleaning technique.",
       ],
     },
     {
@@ -660,6 +662,7 @@ export const clinicConfig = {
       readTime: "4 min read",
       author: "Dr. N. B. Panda",
       summary: "Discover why hot, cold, or sweet foods cause sharp dental twinges, how exposed dentinal tubules trigger discomfort, and clinical treatment options.",
+      sources: [{ label: "American Dental Association: Sensitive teeth", url: "https://www.mouthhealthy.org/all-topics-a-z/sensitive-teeth/" }],
       image: "/images/education/dental-care-tips-frames.jpg",
       content: [
         "A sudden, sharp jolt of pain when enjoying an ice cream or hot cup of tea is a classic indicator of dentin hypersensitivity. Dentin contains thousands of microscopic tubules leading directly to the tooth's nerve center.",
@@ -675,11 +678,12 @@ export const clinicConfig = {
       readTime: "5 min read",
       author: "Dr. N. B. Panda",
       summary: "Understanding the physiological benefits of preserving your natural tooth roots over premature extractions, and debunking common root canal myths.",
+      sources: [{ label: "American Association of Endodontists: Root canal treatment", url: "https://www.aae.org/patients/root-canal-treatment/" }],
       image: "/images/treatment-room/dental-operatory.jpg",
       content: [
         "There is no artificial substitute that completely replicates the delicate periodontal ligament proprioception of a natural tooth root. Root canal therapy allows you to retain this natural sensory feedback.",
         "When an infected tooth is pulled rather than treated endodontically, the surrounding bone begins to resorb and adjacent teeth gradually tilt into the void, causing bite misalignment.",
-        "Modern endodontic procedures at our clinic are virtually painless, completed in 1 to 2 sessions with rotary titanium instruments and hermetic seals, ensuring decades of reliable chewing function.",
+        "Root canal treatment removes inflamed or infected pulp, cleans the canals and seals the space. Your dentist will assess whether the tooth can be saved and explain the treatment plan; the number of visits and long-term outcome depend on your individual case.",
       ],
     },
   ],

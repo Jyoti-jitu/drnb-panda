@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Metadata } from "next";
+import { createMetadata, pageSEO } from "@/lib/seo";
 import { clinicConfig } from "../../../clinic.config";
 import {
   ShieldCheck,
@@ -18,11 +18,7 @@ import {
   Calendar,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Dental Treatments & Services Bhubaneswar | Satyabhama Dental Clinic",
-  description:
-    "Comprehensive dental treatments in Saheed Nagar, Bhubaneswar by Dr. N. B. Panda. Root canals, smile design, implants, fixed orthodontics, laser dentistry, and prosthodontics.",
-};
+export const metadata = createMetadata("/treatments", pageSEO["/treatments"]);
 
 const iconMap: Record<string, React.ElementType> = {
   ShieldCheck,
@@ -49,7 +45,7 @@ export default function TreatmentsPage() {
               <span>Clinical Excellence Since 1989</span>
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-white tracking-tight">
-              Dental Treatments &amp; Clinical Services
+              Dental Treatments in Bhubaneswar
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
               Explore our full spectrum of specialized general, cosmetic, restorative, and surgical
@@ -126,7 +122,7 @@ export default function TreatmentsPage() {
                         href={`/treatments/${service.slug}`}
                         className="inline-flex items-center space-x-2 bg-royal hover:bg-royal-600 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-md transition-colors"
                       >
-                        <span>View Treatment Details &amp; FAQs</span>
+                        <span>Explore {service.title}</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
 

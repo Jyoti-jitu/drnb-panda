@@ -1,12 +1,9 @@
 import React from "react";
-import { Metadata } from "next";
+import { createMetadata, pageSEO } from "@/lib/seo";
 import Link from "next/link";
 import { ShieldCheck, ArrowLeft } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Satyabhama Dental Clinic Bhubaneswar",
-  description: "Patient confidentiality and clinical data handling policy of Satyabhama Dental Clinic.",
-};
+export const metadata = createMetadata("/privacy-policy", pageSEO["/privacy-policy"]);
 
 export default function PrivacyPolicyPage() {
   return (

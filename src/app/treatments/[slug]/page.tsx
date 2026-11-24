@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { absoluteUrl, createMetadata, treatmentSEO, relatedTreatments } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import { clinicConfig } from "../../../../clinic.config";
 import { AppointmentForm } from "@/components/AppointmentForm";
 import {
@@ -31,18 +34,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = clinicConfig.services.find((s) => s.slug === slug);
-  if (!service) return { title: "Treatment Not Found" };
-
-  return {
-    title: `${service.title} Bhubaneswar | Satyabhama Dental Clinic - Dr. N. B. Panda`,
-    description: `${service.shortDescription} Performed by Dr. N. B. Panda at Satyabhama Dental Clinic in Saheed Nagar, Bhubaneswar.`,
-    keywords: [
-      `${service.title} Bhubaneswar`,
-      `Dr. N. B. Panda ${service.title}`,
-      `Best dental clinic Bhubaneswar ${service.title}`,
-      `Saheed Nagar dental clinic`,
-    ],
-  };
+  if (!service) notFound();
+  return createMetadata(`/treatments/${slug}`, {
+    ...treatmentSEO[slug],
+    image: service.image,
+    imageAlt: service.title,
+  });
 }
 
 export default async function TreatmentDetailPage({ params }: Props) {
@@ -55,10 +52,27 @@ export default async function TreatmentDetailPage({ params }: Props) {
 
   return (
     <div className="bg-white">
+      <JsonLd data={breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Treatments", path: "/treatments" },
+        { name: service.title, path: `/treatments/${slug}` },
+      ])} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": absoluteUrl(`/treatments/${slug}#service`),
+        name: service.title,
+        description: service.shortDescription,
+        url: absoluteUrl(`/treatments/${slug}`),
+        image: absoluteUrl(service.image),
+        serviceType: service.title,
+        provider: { "@id": absoluteUrl("/#dentist") },
+        areaServed: { "@type": "City", name: "Bhubaneswar" },
+      }} />
       {/* Breadcrumb Header */}
       <section className="bg-navy text-white py-12 lg:py-16 border-b border-navy-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center space-x-2 text-xs text-slate-400 mb-4">
+          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs text-slate-400 mb-4">
             <Link href="/" className="hover:text-gold transition-colors">
               Home
             </Link>
@@ -76,7 +90,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
               <span>{service.tagline}</span>
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-white tracking-tight">
-              {service.title}
+              {treatmentSEO[slug].title}
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 pt-1 leading-relaxed">
               Performed by Dr. N. B. Panda (Dental Surgeon &amp; Smile Specialist) at Satyabhama Dental Clinic, Saheed Nagar, Bhubaneswar.
@@ -172,6 +186,20 @@ export default async function TreatmentDetailPage({ params }: Props) {
                   ))}
                 </ul>
               </div>
+
+              <section className="space-y-3" aria-labelledby="related-guides">
+                <h2 id="related-guides" className="text-lg font-serif font-bold text-navy">Plan your visit</h2>
+                <p className="text-sm text-charcoal/90 leading-relaxed">
+                  Meet <Link href="/about-doctor" className="text-royal underline">Dr. N. B. Panda and the dental team</Link>,
+                  or check <Link href="/contact" className="text-royal underline">clinic hours and directions to Saheed Nagar</Link> before booking.
+                  Treatment suitability, appointments and fees are discussed with the clinic.
+                </p>
+                <ul className="space-y-2 text-sm text-royal">
+                  {clinicConfig.educationArticles.filter((article) => relatedTreatments[article.slug]?.includes(slug)).map((article) => (
+                    <li key={article.slug}><Link className="underline" href={`/education/${article.slug}`}>{article.title}</Link></li>
+                  ))}
+                </ul>
+              </section>
 
               {/* Frequently Asked Questions */}
               <div className="space-y-4 pt-4 border-t border-slate-200">

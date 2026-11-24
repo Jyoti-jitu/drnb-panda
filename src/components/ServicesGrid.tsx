@@ -39,7 +39,7 @@ export const ServicesGrid: React.FC = () => {
             <span className="w-1.5 h-1.5 rounded-full bg-gold"></span>
           </span>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-navy">
-            Specialized Clinical Services
+            Dental Treatments in Bhubaneswar
           </h2>
           <div className="gold-accent-line-center w-24 mx-auto my-2" />
           <p className="text-sm sm:text-base text-charcoal-muted leading-relaxed">
@@ -98,7 +98,7 @@ export const ServicesGrid: React.FC = () => {
                     href={`/treatments/${service.slug}`}
                     className="inline-flex items-center space-x-1.5 text-xs font-semibold text-royal hover:text-gold-dark transition-colors group/link"
                   >
-                    <span>View Treatment Details &amp; FAQs</span>
+                    <span>Explore {service.title}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
                   </Link>
                 </div>

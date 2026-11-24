@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { absoluteUrl, createMetadata, articleTitles, relatedTreatments } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import { clinicConfig } from "../../../../clinic.config";
 import {
   Clock,
@@ -29,12 +32,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = clinicConfig.educationArticles.find((a) => a.slug === slug);
-  if (!article) return { title: "Article Not Found" };
-
+  if (!article) notFound();
   return {
-    title: `${article.title} | Satyabhama Dental Clinic`,
-    description: article.summary,
-    authors: [{ name: article.author }],
+    ...createMetadata(`/education/${slug}`, {
+      title: articleTitles[slug] ?? article.title,
+      description: article.summary,
+      image: article.image,
+      imageAlt: article.title,
+    }, "article"),
+    authors: [{ name: article.author, url: absoluteUrl("/about-doctor") }],
   };
 }
 
@@ -48,10 +54,29 @@ export default async function EducationArticleDetailPage({ params }: Props) {
 
   return (
     <article className="bg-white">
+      <JsonLd data={breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Patient Education", path: "/education" },
+        { name: article.title, path: `/education/${slug}` },
+      ])} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": absoluteUrl(`/education/${slug}#article`),
+        headline: article.title,
+        description: article.summary,
+        image: absoluteUrl(article.image),
+        url: absoluteUrl(`/education/${slug}`),
+        mainEntityOfPage: absoluteUrl(`/education/${slug}`),
+        inLanguage: "en-IN",
+        articleSection: article.category,
+        author: { "@type": "Person", "@id": absoluteUrl("/#doctor"), name: article.author, url: absoluteUrl("/about-doctor") },
+        publisher: { "@id": absoluteUrl("/#dentist") },
+      }} />
       {/* Header */}
       <section className="bg-navy text-white py-12 lg:py-16 border-b border-navy-700">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center space-x-2 text-xs text-slate-400 mb-6">
+          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs text-slate-400 mb-6">
             <Link href="/" className="hover:text-gold transition-colors">
               Home
             </Link>
@@ -76,7 +101,7 @@ export default async function EducationArticleDetailPage({ params }: Props) {
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 pt-2 border-t border-navy-700/80">
               <span className="flex items-center space-x-1.5">
                 <User className="w-4 h-4 text-gold" />
-                <span>Reviewed by {article.author}</span>
+                <Link href="/about-doctor" className="hover:text-gold underline">By {article.author}</Link>
               </span>
               <span>•</span>
               <span className="flex items-center space-x-1.5">
@@ -117,6 +142,24 @@ export default async function EducationArticleDetailPage({ params }: Props) {
             <p key={pIdx}>{paragraph}</p>
           ))}
         </div>
+
+        <section className="space-y-3 border-t border-slate-200 pt-6" aria-labelledby="related-care">
+          <h2 id="related-care" className="text-xl font-serif font-bold text-navy">Related dental care in Bhubaneswar</h2>
+          <ul className="space-y-2 text-sm text-royal">
+            {clinicConfig.services.filter((service) => relatedTreatments[slug]?.includes(service.slug)).map((service) => (
+              <li key={service.slug}><Link className="underline" href={`/treatments/${service.slug}`}>{service.title}</Link></li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="space-y-3" aria-labelledby="further-reading">
+          <h2 id="further-reading" className="text-lg font-serif font-bold text-navy">Further reading</h2>
+          <ul className="space-y-2 text-sm text-royal">
+            {article.sources.map((source) => (
+              <li key={source.url}><a href={source.url} className="underline">{source.label}</a></li>
+            ))}
+          </ul>
+        </section>
 
         {/* Clinical Disclaimer Callout */}
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 text-xs text-amber-900 space-y-2">

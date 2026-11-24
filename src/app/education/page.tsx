@@ -1,15 +1,11 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Metadata } from "next";
+import { createMetadata, pageSEO } from "@/lib/seo";
 import { clinicConfig } from "../../../clinic.config";
 import { HeartPulse, Clock, ArrowRight, User, BookOpen } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Patient Education Centre | Satyabhama Dental Clinic Bhubaneswar",
-  description:
-    "Evidence-based dental health guides by Dr. N. B. Panda. Learn about oral cancer self-examination, proper tooth brushing methods, tooth sensitivity treatment, and root canal therapy.",
-};
+export const metadata = createMetadata("/education", pageSEO["/education"]);
 
 export default function PatientEducationPage() {
   return (

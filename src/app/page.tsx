@@ -1,3 +1,4 @@
+import { createMetadata, pageSEO } from "@/lib/seo";
 import React from "react";
 import { Hero } from "@/components/Hero";
 import { TrustBar } from "@/components/TrustBar";
@@ -10,6 +11,8 @@ import { LocationPreview } from "@/components/LocationPreview";
 import { AppointmentForm } from "@/components/AppointmentForm";
 import { clinicConfig } from "../../clinic.config";
 import { Calendar, Clock, Award, Shield, CheckCircle2, Phone } from "lucide-react";
+
+export const metadata = createMetadata("/", pageSEO["/"]);
 
 export default function HomePage() {
   return (

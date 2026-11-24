@@ -1,13 +1,9 @@
 import React from "react";
-import { Metadata } from "next";
+import { createMetadata, pageSEO } from "@/lib/seo";
 import { InteractiveGallery } from "@/components/InteractiveGallery";
 import { Camera, Sparkles } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Clinic Photo Gallery | Satyabhama Dental Clinic - Dr. N. B. Panda",
-  description:
-    "Authentic photographs of Satyabhama Dental Clinic in Bhubaneswar: Dr. N. B. Panda, treatment suites, reception lounge, academic awards, and patient education displays.",
-};
+export const metadata = createMetadata("/gallery", pageSEO["/gallery"]);
 
 export default function GalleryPage() {
   const galleryItems = [
@@ -101,7 +97,7 @@ export default function GalleryPage() {
     },
     {
       id: "gal-11",
-      title: "Oral Cancer Signs, Symptoms & Self-Diagnosis Guide",
+      title: "Oral Cancer Signs, Symptoms & Self-Examination Guide",
       category: "Patient Education",
       description:
         "Clinical wall guide at Satyabhama Dental Clinic detailing self-examination steps and symptoms.",

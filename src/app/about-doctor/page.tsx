@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Metadata } from "next";
+import { createMetadata, pageSEO } from "@/lib/seo";
 import { clinicConfig } from "../../../clinic.config";
 import {
   Award,
@@ -15,11 +15,7 @@ import {
   Users,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "About Dr. N. B. Panda | Dental Surgeon & Smile Specialist Bhubaneswar",
-  description:
-    "Meet Dr. Nagendra Behari Panda (BDS, MIDA, Regd. 69(A) UU). Founder of Satyabhama Dental Clinic in Bhubaneswar with 35+ years clinical expertise in smile aesthetics, cosmetic dentistry, and comprehensive oral surgery.",
-};
+export const metadata = createMetadata("/about-doctor", pageSEO["/about-doctor"]);
 
 export default function AboutDoctorPage() {
   return (

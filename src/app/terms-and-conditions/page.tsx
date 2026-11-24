@@ -1,12 +1,9 @@
 import React from "react";
-import { Metadata } from "next";
+import { createMetadata, pageSEO } from "@/lib/seo";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | Satyabhama Dental Clinic Bhubaneswar",
-  description: "Terms of service, provisional appointment conditions, and clinical medical disclaimer.",
-};
+export const metadata = createMetadata("/terms-and-conditions", pageSEO["/terms-and-conditions"]);
 
 export default function TermsAndConditionsPage() {
   return (

@@ -1,7 +1,7 @@
 # Satyabhama Dental Clinic — Dr. N. B. Panda
 ### Premium Dental Surgeon Portfolio, Healthcare Platform & Appointment Management System
 **Advanced Dental Care Centre | Serving Bhubaneswar Since 1989**  
-**Official Domain:** [www.satyabhamadentalclinic.co.in](https://www.satyabhamadentalclinic.co.in)
+**Official Domain:** [www.drnbpanda.in](https://www.drnbpanda.in)
 
 ---
 
@@ -44,9 +44,14 @@ Built with a **Premium Clinical Luxury** aesthetic (Deep Navy `#10243A`, Royal B
 - Live doctor profile, clinic locations, and treatment catalog preview.
 
 ### 5. SEO & Structured Data
-- Schema.org JSON-LD graph (`Dentist`, `MedicalBusiness`, `Person`, `Organization`).
-- Dynamic XML sitemap (`/sitemap.xml`) covering all core routes, 9 treatment pages, and 4 educational guides.
-- Optimized `robots.txt` disallowing `/admin` while enabling full search engine indexing.
+- Production origin: `https://www.drnbpanda.in` (the apex domain redirects here).
+- Unique canonical URLs, titles, descriptions and social metadata across all 24 public pages.
+- Configuration-backed `Dentist`, `Person` and `WebSite` structured data, plus treatment `Service`, education `Article` and breadcrumb markup.
+- XML sitemap (`/sitemap.xml`) with all public pages and treatment/article image URLs.
+- Admin noindex metadata and API crawl exclusions; these are not access controls.
+- Responsive Next.js image optimization with WebP output.
+- Run `npm run check:seo -- http://127.0.0.1:3100` against a running production build.
+- See [the SEO audit and keyword map](docs/SEO-AUDIT.md) for deployment, Search Console indexing steps and existing security findings, and [the live baseline](docs/LIVE-SEO-BASELINE.md) for the pre-deployment crawl.
 
 ---
 

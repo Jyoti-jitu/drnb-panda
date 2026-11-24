@@ -19,7 +19,7 @@ export const PatientEducationPreview: React.FC = () => {
             </h2>
             <p className="text-sm text-charcoal-muted leading-relaxed">
               Dr. N. B. Panda believes informed patients achieve the healthiest outcomes.
-              Explore our clinical guides covering self-diagnosis, preventive care, and oral hygiene.
+              Explore our clinical guides covering self-examination, preventive care, and oral hygiene.
             </p>
           </div>
           <div className="mt-4 md:mt-0">
@@ -41,7 +41,7 @@ export const PatientEducationPreview: React.FC = () => {
               <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-white border border-slate-200">
                 <Image
                   src="/images/education/oral-cancer-guide.jpg"
-                  alt="Oral Cancer signs, symptoms, and self-diagnosis chart from Satyabhama Dental Clinic"
+                  alt="Oral Cancer signs, symptoms, and self-examination chart from Satyabhama Dental Clinic"
                   fill
                   sizes="(max-width: 768px) 100vw, 550px"
                   className="object-contain p-2 group-hover:scale-102 transition-transform duration-300"
@@ -60,7 +60,7 @@ export const PatientEducationPreview: React.FC = () => {
                   </span>
                 </div>
                 <h3 className="text-xl font-serif font-bold text-navy group-hover:text-royal transition-colors">
-                  Oral Cancer Awareness, Warning Signs &amp; Self-Diagnosis Guide
+                  Oral Cancer Awareness, Warning Signs &amp; Self-Examination Guide
                 </h3>
                 <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
                   Understand early clinical indicators including non-healing mouth ulcers, red or white mucosal patches, and follow our 8-step self-examination protocol.

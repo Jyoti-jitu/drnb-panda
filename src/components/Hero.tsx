@@ -32,7 +32,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             {/* Main Headline */}
             <div className="space-y-4">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[52px] font-serif font-bold text-navy tracking-tight leading-[1.15]">
-                Healthy Smiles Begin With Experienced Dental Care.
+                Your Dentist in Saheed Nagar, Bhubaneswar.
               </h1>
               <div className="gold-accent-line w-24" />
             </div>
@@ -40,7 +40,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             {/* Supporting Paragraph */}
             <p className="text-base sm:text-lg text-charcoal/90 leading-relaxed max-w-xl font-normal">
               Discover personalized dental care, smile enhancement and comprehensive oral healthcare
-              at Satyabhama Dental Clinic, led by Dr. N. B. Panda in Bhubaneswar.
+              at Satyabhama Dental Clinic, led by Dr. N. B. Panda and serving patients since 1989.
             </p>
 
             {/* Doctor Introduction Card */}

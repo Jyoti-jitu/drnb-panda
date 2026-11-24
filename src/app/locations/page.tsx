@@ -1,14 +1,10 @@
 import React from "react";
-import { Metadata } from "next";
+import { createMetadata, pageSEO } from "@/lib/seo";
 import { clinicConfig } from "../../../clinic.config";
 import Link from "next/link";
 import { MapPin, Phone, Clock, Navigation, ExternalLink, Calendar, CheckCircle2, AlertCircle } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Clinic Locations & Network | Satyabhama Dental Clinic Bhubaneswar & Khordha",
-  description:
-    "Clinic locations for Satyabhama Dental Clinic: Main centre at Saheed Nagar Bhubaneswar, Jayadev Vihar home visits, and Panda Dental Clinic Khordha.",
-};
+export const metadata = createMetadata("/locations", pageSEO["/locations"]);
 
 export default function LocationsPage() {
   return (
