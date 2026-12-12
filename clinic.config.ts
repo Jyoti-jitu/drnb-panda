@@ -721,6 +721,30 @@ export const clinicConfig = {
       image: "/images/certificates/dr-reddys-mission-smiles.jpg",
       type: "Honorary Citation",
     },
+    {
+      id: "guinness-sun-pharma-2022",
+      title: "Guinness World Records Official Attempt",
+      subtitle: "Sun Pharma Record Participation, Mumbai · 2022",
+      description: "Participation certificate issued by Sun Pharmaceutical Industries Ltd. for the Guinness World Records attempt for the largest online video album of people declaring support, held in Mumbai on 31 August 2022.",
+      image: "/images/certificates/guinness-sun-pharma-2022.png",
+      type: "Participation Certificate",
+    },
+    {
+      id: "dentsply-ida-laser-2012",
+      title: "Laser Applications in Dentistry & Retreatement Endodontics",
+      subtitle: "Dentsply Academy & IDA Odisha · 2012",
+      description: "Certificate recognizing Dr. Nagendra Bihari Panda's attendance at a lecture with hands-on training in laser applications in dentistry and retreatment endodontics. Awarded 6 CDE points in Bhubaneswar on 30 August 2012.",
+      image: "/images/certificates/dentsply-ida-laser-2012.png",
+      type: "Continuing Dental Education",
+    },
+    {
+      id: "mind-body-medicine-2014",
+      title: "30th National Conference on Mind-Body Medicine",
+      subtitle: "Certificate of Participation · Mount Abu · 2014",
+      description: "Certificate recognizing Dr. Nagendra Behari Panda's participation as a delegate or speaker at the 30th National Conference on Mind-Body Medicine, held at Gyan Sarovar, Mount Abu, from 1 to 4 August 2014.",
+      image: "/images/certificates/mind-body-medicine-2014.png",
+      type: "Conference Participation",
+    },
   ],
 
   testimonials: [

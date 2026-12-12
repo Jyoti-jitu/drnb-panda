@@ -96,6 +96,30 @@ export default function GalleryPage() {
       image: "/images/certificates/dr-reddys-mission-smiles.jpg",
     },
     {
+      id: "gal-13",
+      title: "Guinness World Records Official Attempt, Sun Pharma 2022",
+      category: "Awards & Citations",
+      description:
+        "Sun Pharma participation certificate for the Guinness World Records attempt for the largest online video album of people declaring support, held in Mumbai on 31 August 2022.",
+      image: "/images/certificates/guinness-sun-pharma-2022.png",
+    },
+    {
+      id: "gal-14",
+      title: "Dentsply Academy & IDA Odisha Laser Dentistry Certificate",
+      category: "Awards & Citations",
+      description:
+        "Certificate for a lecture with hands-on training in laser applications in dentistry and retreatment endodontics, awarded 6 CDE points in Bhubaneswar on 30 August 2012.",
+      image: "/images/certificates/dentsply-ida-laser-2012.png",
+    },
+    {
+      id: "gal-15",
+      title: "30th National Conference on Mind-Body Medicine, 2014",
+      category: "Awards & Citations",
+      description:
+        "Certificate recognizing participation at the Mind-Body Medicine conference held at Gyan Sarovar, Mount Abu, from 1 to 4 August 2014.",
+      image: "/images/certificates/mind-body-medicine-2014.png",
+    },
+    {
       id: "gal-11",
       title: "Oral Cancer Signs, Symptoms & Self-Examination Guide",
       category: "Patient Education",
